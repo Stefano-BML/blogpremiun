@@ -1,0 +1,351 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #e5e7eb;
+    background: #0a0a0a;
+    min-height: 100vh;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Login Container minimalista */
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1000px;
+    width: 100%;
+    align-items: center;
+}
+
+/* Login Card minimalista */
+.login-card {
+    background: #111111;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 48px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-header h1 a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 600;
+    color: #ff4500;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 24px;
+}
+
+.login-header h2 {
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.login-header p {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Form minimalista */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #9ca3af;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group input {
+    background: #1a1a1a;
+    border: 1px solid #1f1f1f;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #e5e7eb;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff4500;
+    background: #0a0a0a;
+}
+
+.form-group input::placeholder {
+    color: #6b7280;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #ff4500;
+}
+
+.remember-me label {
+    margin: 0;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Login Button minimalista */
+.login-btn {
+    background: linear-gradient(135deg, #dc2626, #ff4500);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+.login-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+    transform: translateY(-1px);
+}
+
+.login-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login-btn.loading .btn-text {
+    display: none;
+}
+
+.login-btn.loading .btn-loading {
+    display: inline;
+}
+
+.btn-loading {
+    display: none;
+}
+
+/* Error Messages minimalistas */
+.error-message {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 4px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* Login Footer minimalista */
+.login-footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #1f1f1f;
+}
+
+.login-footer p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: #ff4500;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Login Benefits minimalistas */
+.login-benefits {
+    background: #111111;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 48px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-benefits h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.login-benefits ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #9ca3af;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.benefit-icon {
+    font-size: 20px;
+    color: #ff4500;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+    
+    .login-container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        max-width: 400px;
+    }
+    
+    .login-card, .login-benefits {
+        padding: 32px;
+    }
+    
+    .login-header h1 a {
+        font-size: 20px;
+    }
+    
+    .login-header h2 {
+        font-size: 20px;
+    }
+    
+    .login-benefits {
+        order: -1;
+    }
+    
+    .login-benefits h3 {
+        font-size: 18px;
+        margin-bottom: 24px;
+    }
+    
+    .login-benefits ul {
+        gap: 16px;
+    }
+    
+    .login-benefits li {
+        font-size: 14px;
+    }
+    
+    .benefit-icon {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+    
+    .login-card, .login-benefits {
+        padding: 24px;
+    }
+    
+    .login-container {
+        gap: 32px;
+    }
+    
+    .login-header {
+        margin-bottom: 32px;
+    }
+    
+    .login-form {
+        gap: 20px;
+    }
+    
+    .form-group input {
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+}
+
+/* Focus styles mejorados para accesibilidad */
+.form-group input:focus,
+.login-btn:focus,
+.remember-me input:focus {
+    outline: 2px solid rgba(255, 69, 0, 0.5);
+    outline-offset: 2px;
+}
+
+/* Estados de validación */
+.form-group input:invalid:not(:placeholder-shown) {
+    border-color: #ef4444;
+}
+
+.form-group input:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+/* Animaciones sutiles */
+.login-card, .login-benefits {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Premium - BlogPro</title>
+    <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><a href="index.html">BlogPro</a></h1>
+                <h2>Contenido Premium</h2>
+                <p>Ingresa tus credenciales para acceder al contenido exclusivo</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <label for="rememberMe">Recordar sesión</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">Iniciar Sesión</span>
+                    <span class="btn-loading" style="display: none;">Cargando...</span>
+                </button>
+
+                <div class="error-message" id="generalError"></div>
+            </form>
+
+            <div class="login-footer">
+                <p>¿No tienes acceso premium? <a href="index.html">Volver al inicio</a></p>
+            </div>
+        </div>
+
+        <div class="login-benefits">
+            <h3>Con el acceso premium tendrás:</h3>
+            <ul>
+                <li>
+                    <span class="benefit-icon">📊</span>
+                    Análisis financieros detallados de negocios reales
+                </li>
+                <li>
+                    <span class="benefit-icon">📋</span>
+                    Plantillas profesionales de business plan
+                </li>
+                <li>
+                    <span class="benefit-icon">💡</span>
+                    Casos de estudio con números reales
+                </li>
+                <li>
+                    <span class="benefit-icon">🧮</span>
+                    Calculadoras de rentabilidad avanzadas
+                </li>
+                <li>
+                    <span class="benefit-icon">🎯</span>
+                    Estrategias de marketing probadas
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Firebase SDK v9 (compatibilidad) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+<!-- Tu configuración -->
+<script>
+// Configuración directa en el HTML (temporal para debug)
+const firebaseConfig = {
+    apiKey: "AIzaSyBGntoRip37Eqy8i3BGazO5U0l7jO61NW4",
+    authDomain: "blogpremiun-5299e.firebaseapp.com",
+    projectId: "blogpremiun-5299e",
+    storageBucket: "blogpremiun-5299e.firebasestorage.app",
+    messagingSenderId: "861657417903",
+    appId: "1:861657417903:web:3182dd1c4c1fd8ff1eac5a",
+    measurementId: "G-BM8WQ52F1T"
+};
+
+// Inicializar Firebase
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// Función de login directa
+document.addEventListener('DOMContentLoaded', function() {
+    const loginForm = document.getElementById('loginForm');
+    
+    if (loginForm) {
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            console.log('Intentando login con:', email);
+            
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                console.log('Login exitoso:', userCredential.user.email);
+                
+                // Redireccionar
+                window.location.href = 'contenidopremiun.html';
+                
+            } catch (error) {
+                console.error('Error de login:', error);
+                alert('Error: ' + error.message);
+            }
+        });
+    }
+});
+</script>
+    <script src="scripts/firebase-config.js"></script>
+    <script src="scripts/login.js"></script>
+</body>
+</html>
